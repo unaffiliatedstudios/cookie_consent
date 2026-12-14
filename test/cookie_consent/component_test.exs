@@ -1,12 +1,13 @@
 defmodule CookieConsent.ComponentTest do
   use ExUnit.Case, async: true
-  import Phoenix.LiveViewTest
 
   alias CookieConsent.Component
 
+  defp new_socket, do: %Phoenix.LiveView.Socket{}
+
   describe "mount/1" do
     test "initializes with default state" do
-      {:ok, socket} = Component.mount(%{})
+      {:ok, socket} = Component.mount(new_socket())
 
       assert socket.assigns.show_preferences == false
       assert socket.assigns.analytics_enabled == false
@@ -16,35 +17,35 @@ defmodule CookieConsent.ComponentTest do
 
   describe "update/2" do
     test "sets default theme when not provided" do
-      {:ok, socket} = Component.mount(%{})
+      {:ok, socket} = Component.mount(new_socket())
       {:ok, updated_socket} = Component.update(%{id: "test"}, socket)
 
       assert updated_socket.assigns.theme == "dark"
     end
 
     test "uses provided theme" do
-      {:ok, socket} = Component.mount(%{})
+      {:ok, socket} = Component.mount(new_socket())
       {:ok, updated_socket} = Component.update(%{id: "test", theme: "light"}, socket)
 
       assert updated_socket.assigns.theme == "light"
     end
 
     test "sets default debug to false" do
-      {:ok, socket} = Component.mount(%{})
+      {:ok, socket} = Component.mount(new_socket())
       {:ok, updated_socket} = Component.update(%{id: "test"}, socket)
 
       assert updated_socket.assigns.debug == false
     end
 
     test "uses provided debug flag" do
-      {:ok, socket} = Component.mount(%{})
+      {:ok, socket} = Component.mount(new_socket())
       {:ok, updated_socket} = Component.update(%{id: "test", debug: true}, socket)
 
       assert updated_socket.assigns.debug == true
     end
 
     test "creates text map with default strings" do
-      {:ok, socket} = Component.mount(%{})
+      {:ok, socket} = Component.mount(new_socket())
       {:ok, updated_socket} = Component.update(%{id: "test"}, socket)
 
       assert updated_socket.assigns.text.banner_title == "We Use Cookies"
@@ -52,7 +53,7 @@ defmodule CookieConsent.ComponentTest do
     end
 
     test "allows overriding text strings" do
-      {:ok, socket} = Component.mount(%{})
+      {:ok, socket} = Component.mount(new_socket())
 
       {:ok, updated_socket} =
         Component.update(
@@ -67,7 +68,7 @@ defmodule CookieConsent.ComponentTest do
 
   describe "handle_event/3 - accept_all" do
     test "enables both analytics and marketing" do
-      {:ok, socket} = Component.mount(%{})
+      {:ok, socket} = Component.mount(new_socket())
       {:ok, socket} = Component.update(%{id: "test"}, socket)
 
       {:noreply, updated_socket} = Component.handle_event("accept_all", %{}, socket)
@@ -79,7 +80,7 @@ defmodule CookieConsent.ComponentTest do
 
   describe "handle_event/3 - reject_all" do
     test "disables both analytics and marketing" do
-      {:ok, socket} = Component.mount(%{})
+      {:ok, socket} = Component.mount(new_socket())
       {:ok, socket} = Component.update(%{id: "test"}, socket)
 
       {:noreply, updated_socket} = Component.handle_event("reject_all", %{}, socket)
@@ -92,7 +93,7 @@ defmodule CookieConsent.ComponentTest do
 
   describe "handle_event/3 - show_preferences" do
     test "shows preferences modal" do
-      {:ok, socket} = Component.mount(%{})
+      {:ok, socket} = Component.mount(new_socket())
       {:ok, socket} = Component.update(%{id: "test"}, socket)
 
       {:noreply, updated_socket} = Component.handle_event("show_preferences", %{}, socket)
@@ -103,7 +104,7 @@ defmodule CookieConsent.ComponentTest do
 
   describe "handle_event/3 - toggle_preference" do
     test "toggles analytics preference on" do
-      {:ok, socket} = Component.mount(%{})
+      {:ok, socket} = Component.mount(new_socket())
       {:ok, socket} = Component.update(%{id: "test"}, socket)
 
       params = %{"_target" => ["analytics"], "analytics" => "on"}
@@ -113,7 +114,7 @@ defmodule CookieConsent.ComponentTest do
     end
 
     test "toggles analytics preference off" do
-      {:ok, socket} = Component.mount(%{})
+      {:ok, socket} = Component.mount(new_socket())
       {:ok, socket} = Component.update(%{id: "test"}, socket)
       {:noreply, socket} = Component.handle_event("accept_all", %{}, socket)
 
@@ -124,7 +125,7 @@ defmodule CookieConsent.ComponentTest do
     end
 
     test "toggles marketing preference on" do
-      {:ok, socket} = Component.mount(%{})
+      {:ok, socket} = Component.mount(new_socket())
       {:ok, socket} = Component.update(%{id: "test"}, socket)
 
       params = %{"_target" => ["marketing"], "marketing" => "on"}
@@ -136,7 +137,7 @@ defmodule CookieConsent.ComponentTest do
 
   describe "handle_event/3 - close_preferences" do
     test "closes preferences modal" do
-      {:ok, socket} = Component.mount(%{})
+      {:ok, socket} = Component.mount(new_socket())
       {:ok, socket} = Component.update(%{id: "test"}, socket)
       {:noreply, socket} = Component.handle_event("show_preferences", %{}, socket)
 
