@@ -111,13 +111,13 @@ export const CookieConsent = {
       if (this.debug) {
         console.log("[CookieConsent] Google Analytics loaded successfully");
       }
-    }.bind(this);
+    };
 
     script.onerror = () => {
       if (this.debug) {
         console.error("[CookieConsent] Failed to load Google Analytics");
       }
-    }.bind(this);
+    };
   },
 
   loadMetaPixel() {

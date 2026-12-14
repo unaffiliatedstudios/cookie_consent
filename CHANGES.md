@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-13
+
+### Fixed
+- Removed invalid `.bind(this)` calls on arrow functions in `loadGoogleAnalytics`
+  (`script.onload` / `script.onerror`), which caused a syntax error when bundling
+  with esbuild ("Expected ';' but found '.'").
+
 ## [1.0.4] - 2026-01-10
 
 ### Added
